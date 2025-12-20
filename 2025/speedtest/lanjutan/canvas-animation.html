@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Animation</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f0f0;
+      }
+
+      .container {
+        width: 400px;
+        height: 320px;
+        background-color: green;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      canvas {
+        background-color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <canvas id="animationCanvas" width="400" height="320"></canvas>
+    </div>
+    <script>
+      const canvas = document.getElementById("animationCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let x = 0;
+      const y = canvas.height / 2;
+      const radius = 20;
+      const speed = 2;
+
+      function drawCircle() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+        ctx.closePath();
+      }
+
+      function update() {
+        x += speed;
+        if (x - radius > canvas.width) {
+          x = -radius;
+        }
+        drawCircle();
+        requestAnimationFrame(update);
+      }
+
+      update();
+    </script>
+  </body>
+</html>

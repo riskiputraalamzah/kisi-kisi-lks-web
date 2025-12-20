@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Timer</title>
+    <link
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f0f0;
+        flex-direction: column;
+      }
+
+      .timer {
+        font-size: 2em;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <button id="startButton" class="btn btn-primary">Start Timer</button>
+      <button id="stopButton" class="btn btn-danger">Stop Timer</button>
+      <button id="resetButton" class="btn btn-warning">Reset Timer</button>
+    </div>
+    <div class="timer" id="timerDisplay">000:00</div>
+    <script>
+      let centiseconds = 0;
+      let timer;
+
+      function updateTimerDisplay() {
+        const seconds = Math.floor(centiseconds / 100);
+        const centis = centiseconds % 100;
+        document.getElementById("timerDisplay").textContent = `${String(
+          seconds
+        ).padStart(3, "0")}:${String(centis).padStart(2, "0")}`;
+      }
+
+      document.getElementById("startButton").addEventListener("click", () => {
+        if (!timer) {
+          timer = setInterval(() => {
+            centiseconds++;
+            if (centiseconds >= 99900) {
+              centiseconds = 99900;
+              clearInterval(timer);
+            }
+            updateTimerDisplay();
+          }, 10);
+        }
+      });
+
+      document.getElementById("stopButton").addEventListener("click", () => {
+        clearInterval(timer);
+        timer = null;
+      });
+
+      document.getElementById("resetButton").addEventListener("click", () => {
+        clearInterval(timer);
+        timer = null;
+        centiseconds = 0;
+        updateTimerDisplay();
+      });
+    </script>
+  </body>
+</html>
