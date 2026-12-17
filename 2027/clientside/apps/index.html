@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Garden Snake · Snake Eat</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main id="app" class="app">
+        <section id="welcome-screen" class="panel welcome" aria-labelledby="game-title">
+            <p class="eyebrow">Lomba Kompetensi Siswa Dikmen 2027</p>
+            <h1 id="game-title" class="brand">Snake<span>Eat</span></h1>
+            <p class="description">Tumbuh lebih panjang, dan jangan sampai menabrak!</p>
+
+            <form id="welcome-form" novalidate>
+                <label for="name-input">Nama pemain</label>
+                <input id="name-input" type="text" maxlength="24" placeholder="Masukkan nama"
+                    autocomplete="off" aria-describedby="name-error" required>
+                <p id="name-error" class="error" role="alert" hidden></p>
+                <p class="best-tag">Best score: <span id="welcome-best">0</span></p>
+                <button class="primary" type="submit">Play Game <span aria-hidden="true">➜</span></button>
+            </form>
+            <button class="text-button" id="instruction-btn" type="button">Cara bermain</button>
+        </section>
+
+        <section id="instruction-screen" class="overlay" aria-labelledby="instruction-title" hidden>
+            <div class="panel modal instruction">
+                <button class="icon-button close" id="instruction-close" type="button" aria-label="Tutup panduan">×</button>
+                <p class="eyebrow">Panduan singkat</p>
+                <h2 id="instruction-title" tabindex="-1">Cara bermain</h2>
+                <ol class="instructions">
+                    <li><strong>Gerakkan ular</strong><p>Gunakan W, A, S, D atau tombol arah di layar.</p></li>
+                    <li><strong>Kumpulkan ceri</strong><p>Setiap ceri memberi 10 poin dan menambah panjang ular satu segmen.</p></li>
+                    <li><strong>Hindari tabrakan</strong><p>Menabrak tubuh sendiri mengakhiri permainan. Lewati tepi arena untuk muncul di sisi seberang.</p></li>
+                    <li><strong>Ambil jeda</strong><p>Tekan Escape untuk menjeda atau melanjutkan.</p></li>
+                </ol>
+                <button class="primary" id="instruction-back" type="button">Mengerti!</button>
+            </div>
+        </section>
+
+        <section id="difficulty-screen" class="panel difficulty" aria-labelledby="difficulty-title" hidden>
+            <button class="icon-button back" id="difficulty-back" type="button" aria-label="Kembali ke beranda">←</button>
+            <p class="eyebrow">Pilih tantangan</p>
+            <h2 id="difficulty-title" tabindex="-1">Seberapa cepat?</h2>
+            <form id="level-form">
+                <fieldset class="levels">
+                    <legend class="sr-only">Pilih tingkat kesulitan</legend>
+                    <label class="level">
+                        <input class="sr-only" type="radio" name="level" value="Easy">
+                        <img src="assets/icon/easy.png" alt="">
+                        <span><strong>Easy</strong><small>Santai · 180ms</small></span>
+                    </label>
+                    <label class="level">
+                        <input class="sr-only" type="radio" name="level" value="Medium" checked>
+                        <img src="assets/icon/medium.png" alt="">
+                        <span><strong>Medium</strong><small>Lincah · 130ms</small></span>
+                    </label>
+                    <label class="level">
+                        <input class="sr-only" type="radio" name="level" value="Hard">
+                        <img src="assets/icon/hard.png" alt="">
+                        <span><strong>Hard</strong><small>Ngebut · 90ms</small></span>
+                    </label>
+                </fieldset>
+                <button class="primary" type="submit">Mulai permainan <span aria-hidden="true">➜</span></button>
+            </form>
+        </section>
+
+        <section id="gameplay-screen" class="gameplay" aria-labelledby="player-name" hidden>
+            <div id="game-chrome" class="game-chrome">
+                <header class="game-header">
+                    <h2 id="player-name" tabindex="-1"></h2>
+                    <button class="secondary" id="pause-btn" type="button" disabled>Pause</button>
+                </header>
+                <dl class="hud">
+                    <div><dt>Current Score</dt><dd id="current-score">0</dd></div>
+                    <div><dt>Best Score</dt><dd id="gameplay-best">0</dd></div>
+                    <div><dt>Level</dt><dd id="gameplay-level"></dd></div>
+                </dl>
+                <div class="arena">
+                    <div id="snake-body" class="body-grid" aria-hidden="true"></div>
+                    <canvas id="game-canvas" width="480" height="480" role="img"
+                        aria-label="Arena Garden Snake">Arena membutuhkan browser yang mendukung Canvas.</canvas>
+                </div>
+                <p class="controls"><span>W A S D untuk bergerak</span><span>ESC untuk pause</span></p>
+                <div class="direction-pad" role="group" aria-label="Kontrol arah">
+                    <button class="secondary" type="button" data-direction="KeyW" aria-label="Atas">↑</button>
+                    <button class="secondary" type="button" data-direction="KeyA" aria-label="Kiri">←</button>
+                    <button class="secondary" type="button" data-direction="KeyS" aria-label="Bawah">↓</button>
+                    <button class="secondary" type="button" data-direction="KeyD" aria-label="Kanan">→</button>
+                </div>
+            </div>
+            <div id="countdown" class="overlay countdown" hidden>
+                <div>
+                    <p class="eyebrow">Bersiap!</p>
+                    <strong id="countdown-value" role="status"></strong>
+                </div>
+            </div>
+            <div id="pause-screen" class="overlay game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+                <div class="panel modal pause-card">
+                    <span class="pause-symbol" aria-hidden="true"></span>
+                    <p class="eyebrow">Permainan dijeda</p>
+                    <h2 id="pause-title">Istirahat sebentar?</h2>
+                    <p class="description">Ularmu menunggu di kebun.</p>
+                    <button class="primary" id="resume-btn" type="button" aria-label="Lanjutkan permainan (Continue)">Lanjutkan</button>
+                    <button class="text-button" id="pause-home" type="button">Kembali ke beranda</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameover-screen" class="overlay game-overlay" aria-labelledby="result-title" hidden>
+            <div class="panel modal gameover">
+                <p class="eyebrow">Perjalanan berakhir</p>
+                <h2 id="result-title" tabindex="-1">Game Over</h2>
+                <p class="description">Kerja bagus, <span id="result-name"></span>! · <span id="result-level"></span></p>
+                <dl class="results">
+                    <div><dt>Skor</dt><dd id="result-score"></dd></div>
+                    <div><dt>Best</dt><dd id="result-best"></dd></div>
+                    <div><dt>Waktu</dt><dd id="result-duration"></dd></div>
+                    <div><dt>Panjang</dt><dd id="result-length"></dd></div>
+                </dl>
+                <p class="save-message" id="save-message"></p>
+                <button class="primary" id="leaderboard-btn" type="button">Leaderboard</button>
+                <div class="panel-actions">
+                    <button class="text-button" id="play-again" type="button">Main lagi</button>
+                    <button class="text-button" id="result-home" type="button">Beranda</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="leaderboard-screen" class="overlay game-overlay" aria-labelledby="leaderboard-title" hidden>
+            <div class="panel modal leaderboard">
+                <header class="leaderboard-header">
+                    <button class="icon-button" id="leaderboard-back" type="button" aria-label="Kembali ke hasil">←</button>
+                    <div>
+                        <p class="eyebrow">Snake Eat</p>
+                        <h2 id="leaderboard-title" tabindex="-1">Leaderboard</h2>
+                    </div>
+                </header>
+                <p class="description">Tersimpan lokal di perangkat ini</p>
+                <p id="empty-leaderboard" class="empty-leaderboard" hidden>Belum ada skor tersimpan.</p>
+                <ol id="leaderboard-rows" class="leaderboard-list" aria-label="Peringkat pemain"></ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script klasik supaya index.html bisa dibuka langsung dari penyimpanan lokal. -->
+    <script src="js/welcome.js"></script>
+    <script src="js/selectLevel.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/gameplay.js"></script>
+</body>
+</html>
