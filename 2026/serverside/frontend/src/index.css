@@ -1,0 +1,141 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #23333d;
+  background: #fff;
+  line-height: 1.5;
+  font-synthesis: none;
+  --blue: #087caf;
+  --nav-blue: #0d8bbd;
+  --muted: #566873;
+  --border: #dce4e8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: #086f9e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea, [tabindex]:focus-visible { outline-offset: 3px; }
+:focus-visible { outline: 2px solid #123f61; }
+
+.container { width: min(100% - 36px, 1000px); margin-inline: auto; }
+.topbar { background: var(--nav-blue); color: white; }
+.nav-content, .nav-links { display: flex; align-items: center; gap: 18px; }
+.nav-content { justify-content: space-between; min-height: 50px; }
+.topbar a, .nav-button { color: white; }
+.brand { font-weight: 600; }
+.nav-name { color: #edfaff; font-size: .85rem; overflow-wrap: anywhere; }
+.nav-links { font-size: .875rem; }
+.nav-button, .text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #086f9e;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-button { color: #fff; white-space: nowrap; }
+.nav-button:hover, .text-button:hover { text-decoration: underline; background: transparent; }
+
+.page-banner { background: #f5f7f8; border-bottom: 1px solid #eef1f2; padding: 42px 0; }
+.page-banner h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 350; line-height: 1.18; letter-spacing: -.045em; }
+.page-banner p { margin-top: 9px; color: var(--muted); }
+.centered { text-align: center; }
+.page-content { padding-block: 28px 48px; }
+h2 { margin-bottom: 10px; font-size: 1.13rem; font-weight: 600; }
+
+.panel { min-width: 0; border: 1px solid var(--border); border-radius: 4px; background: white; overflow: hidden; }
+.panel-title { padding: 11px 15px; border-bottom: 1px solid var(--border); background: #f4f6f7; font-size: 1rem; font-weight: 600; }
+.panel-body { padding: 15px; }
+.panel-body p + p, .panel-body a + p { margin-top: 7px; }
+.auth-panel { width: min(100%, 444px); margin-inline: auto; }
+.login-panel { width: min(100%, 490px); }
+.login-panel .field { display: grid; grid-template-columns: minmax(0, 155px) 1fr; align-items: baseline; gap: 12px; }
+.login-panel .actions { justify-content: center; }
+.muted { color: var(--muted); }
+
+.field { margin-bottom: 14px; }
+.field label, .health-field label { display: block; margin-bottom: 4px; font-size: .875rem; font-weight: 600; }
+input, textarea, select {
+  display: block;
+  width: 100%;
+  border: 1px solid #b9c8d0;
+  border-radius: 4px;
+  background: #fff;
+  padding: 8px 10px;
+  color: inherit;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--blue); }
+input:disabled, select:disabled { background: #f1f4f5; }
+textarea { resize: vertical; }
+small { display: block; margin-top: 4px; }
+.field-error { margin-top: 4px; color: #a32931; font-size: .85rem; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+button, .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  padding: 7px 13px;
+  font-size: .875rem;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #066a96; text-decoration: none; }
+button:disabled { background: #e7ecef; color: #5b6a73; cursor: default; }
+.nav-button:disabled { background: transparent; color: #e4f5fb; }
+.button-success { background: #188142; }
+.button-success:hover { background: #106632; }
+.button-secondary { background: #5d6c77; }
+.button-secondary:hover { background: #4a5760; }
+.alert { padding: 10px 12px; margin: 0 0 15px; border: 1px solid var(--border); border-radius: 4px; background: #f4f6f7; font-size: .9rem; }
+.container > .alert:first-child { margin-top: 12px; }
+.error { color: #8c2830; background: #fff1f2; border-color: #f1c7cb; }
+.success { color: #1e6442; background: #edf9f1; border-color: #bde1cd; }
+
+.dashboard-grid, .dose-grid { display: grid; gap: 18px; align-items: start; }
+.dashboard-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr); }
+.dose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.content-section { margin-top: 26px; }
+.details > div { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 7px 14px; font-size: .875rem; }
+.details > div:nth-child(odd) { background: #eff3f5; }
+dt { font-weight: 600; }
+dd { color: #425763; overflow-wrap: anywhere; white-space: pre-wrap; }
+.status { display: inline-block; border-radius: 3px; padding: 2px 7px; background: #e9edf0; color: #425763; font-size: .75rem; font-weight: 650; text-transform: capitalize; }
+.status-pending { background: #ffdf73; color: #4b3700; }
+.status-approved, .status-accepted { background: #cbeef4; color: #075867; }
+.status-vaccinated { background: #cdeedb; color: #135835; }
+.status-declined { background: #f8d9dd; color: #822934; }
+
+.consultation-form { max-width: 560px; }
+.health-field { margin-bottom: 22px; }
+.health-field label, .health-field select { display: inline-block; vertical-align: middle; margin-right: 10px; }
+.health-field select { width: auto; padding-block: 5px; }
+.health-field textarea { margin-top: 7px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #e9eef1; white-space: nowrap; }
+td:nth-child(2), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+tbody tr:nth-child(odd) { background: #f5f7f8; }
+tbody tr:last-child td { border-bottom: 0; }
+.table-actions { display: flex; gap: 5px; }
+.table-actions button { padding: 4px 7px; font-size: .79rem; white-space: nowrap; }
+.pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; font-size: .875rem; }
+footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 620px) {
+  .nav-content, .nav-links { gap: 10px; }
+  .nav-content { padding-block: 10px; flex-wrap: wrap; }
+  .page-banner { padding-block: 30px; }
+  .dashboard-grid, .dose-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 430px) {
+  .login-panel .field { display: block; }
+}
+

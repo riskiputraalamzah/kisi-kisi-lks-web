@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kunang Kunang &amp; Bang Jago</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <section id="welcome" class="welcome screen" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">Kunang Kunang &amp; Bang Jago</h1>
+        <form id="welcome-form">
+          <label class="sr-only" for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Username"
+            autocomplete="off" maxlength="24" required>
+          <button type="submit">Start</button>
+        </form>
+      </section>
+
+      <section id="countdown" class="countdown screen" aria-label="Hitung mundur" hidden>
+        <div id="countdown-value" role="status"></div>
+      </section>
+
+      <section id="game" class="game screen" aria-labelledby="game-title" hidden>
+        <canvas id="game-canvas" width="750" height="500" aria-hidden="true"></canvas>
+        <h1 id="game-title">Kunang Kunang &amp; Bang Jago</h1>
+        <div class="game-panels">
+          <div class="maze-frame">
+            <div id="maze" class="maze" role="img"
+              aria-label="Labirin. Gunakan tombol panah untuk menggerakkan kunang-kunang."></div>
+          </div>
+          <aside class="scoreboard" aria-labelledby="leaderboard-title">
+            <h2>User: <span id="player-name"></span></h2>
+            <p>Score: <span id="score">0</span></p>
+            <h3 id="leaderboard-title">Leaderboard</h3>
+            <ol id="leaderboard"></ol>
+            <p id="empty-leaderboard">Belum ada skor.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Tombol arah" hidden>
+        <button type="button" data-direction="ArrowUp" aria-label="Atas">↑</button>
+        <button type="button" data-direction="ArrowLeft" aria-label="Kiri">←</button>
+        <button type="button" data-direction="ArrowDown" aria-label="Bawah">↓</button>
+        <button type="button" data-direction="ArrowRight" aria-label="Kanan">→</button>
+      </div>
+    </main>
+  </body>
+</html>
