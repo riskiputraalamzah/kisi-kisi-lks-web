@@ -19,6 +19,8 @@ Diskon berupa nominal Rupiah per transaksi. Pembayaran QRIS dicatat sebagai meto
 
 ## Menjalankan secara lokal
 
+Panduan lengkap langkah pertama, konfigurasi URL, dan troubleshooting tersedia di [README backend](backend/README.md) dan [README frontend](frontend/README.md).
+
 Siapkan PHP 8.2+ dengan ekstensi PDO MySQL, Composer, Node.js 22.12+ atau 24, dan MySQL 8. Buat database kosong bernama `kantinku` jika belum tersedia.
 
 **Terminal backend**
@@ -44,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-Buka URL yang dicetak Vite, biasanya `http://localhost:5173`. Seeder lokal menyiapkan akun `kasir1` dengan kata sandi `KantinKu123!`, tiga kategori, dan tujuh produk dengan stok awal. Menjalankan ulang seeder mempertahankan produk dan stok yang sudah ada.
+Buka URL yang dicetak Vite, biasanya `http://localhost:5173`. Seeder lokal menyiapkan akun `kasir` dengan kata sandi `password`, tiga kategori, dan tujuh produk dengan stok awal. Menjalankan ulang seeder mempertahankan produk dan stok yang sudah ada.
 
 Frontend memakai `/api` secara default. Jika port Laravel berbeda saat pengembangan, salin `frontend/.env.example` ke `frontend/.env.local`, lalu ubah `KANTINKU_API_PROXY`. Untuk deployment, gunakan server yang meneruskan `/api` ke Laravel dan mengarahkan URL halaman React ke `index.html`. Alternatifnya, isi `VITE_API_BASE_URL` dengan URL API sebelum build dan atur origin yang diizinkan pada Laravel.
 

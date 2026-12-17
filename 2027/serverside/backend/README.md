@@ -1,66 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KANTINKU Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 12 menyediakan REST API untuk login, katalog produk, stok, dan transaksi. Sanctum menerbitkan Bearer token saat kasir login. Database aplikasi menggunakan MySQL 8.
 
-## About Laravel
+## Menjalankan pertama kali
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Siapkan PHP 8.2 atau lebih baru, Composer, ekstensi `pdo_mysql`, dan MySQL 8 yang sedang berjalan. Jalankan perintah berikut di PowerShell dari folder utama proyek.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```powershell
+cd backend
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Buat database kosong bernama `kantinku` di phpMyAdmin. Dari tab SQL, kamu juga bisa menjalankan perintah berikut.
 
-## Learning Laravel
+```sql
+CREATE DATABASE IF NOT EXISTS kantinku CHARACTER SET utf8mb4;
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Buka `backend/.env` dan sesuaikan pengaturan dengan MySQL lokal. Contoh ini menggunakan MySQL pada port 3306 dan akun lokal `root` tanpa kata sandi.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```dotenv
+APP_ENV=local
+APP_URL=http://127.0.0.1:8000
+APP_TIMEZONE=Asia/Jakarta
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kantinku
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Laravel Sponsors
+Jika `APP_KEY` masih kosong, buat kuncinya sekali. Setelah itu jalankan migration, isi data demo, dan nyalakan server.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-### Premium Partners
+Migration Laravel membuat tabel berdasarkan ERD modul. File `._db_kantinku.sql` di folder `__MACOSX` berisi metadata AppleDouble, jadi langkah di atas sudah mencakup pembuatan struktur database.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Seeder lokal menyiapkan akun **`kasir`** dengan kata sandi **`password`**, tiga kategori, dan tujuh produk dengan stok awal. Seeder mempertahankan kata sandi jika akun tersebut sudah ada. Pada pemakaian berikutnya, jalankan kembali `php artisan serve --host=127.0.0.1 --port=8000` dari folder `backend`. Jalankan `php artisan migrate` setelah ada migration baru.
 
-## Contributing
+## Pengaturan URL dan port
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Alamat atau pengaturan | Fungsi |
+| --- | --- |
+| `http://127.0.0.1:8000` | Alamat server Laravel saat pengembangan. |
+| `http://127.0.0.1:8000/api` | URL dasar REST API. Contoh endpoint login adalah `POST /api/login`. |
+| `APP_URL` di `backend/.env` | URL yang digunakan Laravel saat membuat URL aplikasi. Host dan port server lokal ditentukan saat menjalankan `php artisan serve`. |
+| `DB_HOST` dan `DB_PORT` | Alamat dan port MySQL. Default di proyek ini adalah `127.0.0.1:3306`. |
 
-## Code of Conduct
+Jika port 8000 dipakai aplikasi lain, jalankan backend di 8001.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+php artisan serve --host=127.0.0.1 --port=8001
+```
 
-## Security Vulnerabilities
+Ubah `APP_URL` menjadi `http://127.0.0.1:8001` dan set `KANTINKU_API_PROXY=http://127.0.0.1:8001` di `frontend/.env.local`. Restart Vite setelah mengubah pengaturan proxy. Gunakan port yang tercetak di terminal Laravel saat server mulai berjalan. Lihat [panduan frontend](../frontend/README.md).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Cek backend dari PowerShell
 
-## License
+Buka terminal kedua agar server tetap berjalan. Sesuaikan URL berikut jika memakai port lain.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```powershell
+$api = 'http://127.0.0.1:8000/api'
+$credentials = @{ username = 'kasir'; password = 'password' } | ConvertTo-Json
+$login = Invoke-RestMethod "$api/login" -Method Post -ContentType 'application/json' -Body $credentials
+$headers = @{ Authorization = "Bearer $($login.token)"; Accept = 'application/json' }
+Invoke-RestMethod "$api/me" -Headers $headers
+Invoke-RestMethod "$api/logout" -Method Post -Headers $headers
+```
+
+`GET /api/me` menampilkan profil kasir jika Bearer token masih aktif. Respons `401 Unauthorized` berarti API terjangkau dan request memerlukan token yang valid. Daftar endpoint ada di [README proyek](../README.md#api).
+
+| Gejala | Yang perlu diperiksa |
+| --- | --- |
+| `could not find driver` | Aktifkan `pdo_mysql` pada instalasi PHP terminal. Jalankan `php --ini` untuk melihat lokasi konfigurasinya. |
+| `Unknown database` atau `Access denied` | Pastikan database sudah dibuat dan `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` sesuai konfigurasi MySQL. |
+| Perubahan `.env` belum terbaca | Jalankan `php artisan config:clear`, lalu mulai ulang backend. |
+| Akun demo gagal masuk | Periksa `APP_ENV=local` dan jalankan `php artisan db:seed` setelah migration. |
+
+Untuk pengujian backend, jalankan `php artisan test`. Suite tes memakai SQLite in-memory dan memerlukan ekstensi `pdo_sqlite`.
